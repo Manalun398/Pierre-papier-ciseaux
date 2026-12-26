@@ -1,7 +1,7 @@
 const btnPierre = document.querySelector("#btn-pierre");
 const btnPapier = document.querySelector("#btn-papier");
 const btnCiseaux = document.querySelector("#btn-ciseaux");
-
+const btnRejouer = document.querySelector("#btn-rejouer");
 const texteOrdi = document.querySelector("#choix-ordi");
 const texteVerdict = document.querySelector("#verdict");
 
@@ -13,9 +13,7 @@ function choixOrdinateur() {
 
 function jouer(choixJoueur) {
   const choixOrdi = choixOrdinateur();
-
   texteOrdi.textContent = "L'ordinateur a choisi : " + choixOrdi;
-
   if (choixJoueur === choixOrdi) {
     texteVerdict.textContent = "Égalité !";
   } else if (
@@ -32,3 +30,8 @@ function jouer(choixJoueur) {
 btnPierre.addEventListener("click", () => jouer("pierre"));
 btnPapier.addEventListener("click", () => jouer("papier"));
 btnCiseaux.addEventListener("click", () => jouer("ciseaux"));
+btnRejouer.addEventListener("click", () => {
+  texteOrdi.textContent = "";
+  texteVerdict.textContent = "";
+});
+    
